@@ -21,10 +21,12 @@
 
 | File | Description |
 |---|---|
-| [**LogCollector_GDPR_v4.15.0.exe**](../../releases/latest) | Ready-to-run Windows application (compiled with PS2EXE). Recommended for most users. |
-| [LogCollector_GDPR_v4.15.0.ps1](LogCollector_GDPR_v4.15.0.ps1) | PowerShell source script – identical functionality, readable and auditable. |
+| [**LogCollector_GDPR_v[version].exe**](../../releases/latest) | Ready-to-run Windows application (compiled with PS2EXE). Recommended for most users. |
+| `LogCollector_GDPR_v[version].ps1` | PowerShell source script – identical functionality, readable and auditable. |
 
-The EXE is attached to every [release](../../releases) and is **not** stored in the repository itself. It is a compiled wrapper around the same script, so you can always check what it does by reading `LogCollector_GDPR_v4.15.0.ps1`, or build it yourself (see [Building the EXE yourself](#building-the-exe-yourself)).
+The EXE is attached to every [release](../../releases) and is **not** stored in the repository itself. It is a compiled wrapper around the same script, so you can always check what it does by reading `LogCollector_GDPR_v[version].ps1`, or build it yourself (see [Building the EXE yourself](#building-the-exe-yourself)).
+
+`[version]` stands for the version number of the current release.
 
 > Windows SmartScreen may warn about the unsigned EXE on first start (*"Windows protected your PC"*). Click **More info → Run anyway**, or use the `.ps1` instead. Some antivirus products also flag compiled PowerShell scripts heuristically.
 
@@ -83,7 +85,7 @@ The tool was built by a freelance IT administrator for day-to-day support work a
 
 | File | Purpose |
 |---|---|
-| `LogCollector_GDPR_v4.15.0.ps1` | The tool itself (GUI and CLI) |
+| `LogCollector_GDPR_v[version].ps1` | The tool itself (GUI and CLI) |
 | `Build-Exe.ps1` | Build script: compiles the EXE with PS2EXE |
 | `LogCollector.ico` | Application icon, used when compiling the EXE |
 | `Logo_Octopus.png` | Project logo (shown in this README) |
@@ -110,7 +112,7 @@ No additional modules or third-party tools are required. Everything the script u
 
 **Option A – use the EXE**
 
-1. Download `LogCollector_GDPR_v4.15.0.exe` from the [Releases](../../releases) page.
+1. Download `LogCollector_GDPR_v[version].exe` from the [Releases](../../releases) page.
 2. Run it and confirm the UAC prompt.
 3. Choose a time range, scope and target folder, then click **Start**.
 
@@ -118,13 +120,13 @@ No additional modules or third-party tools are required. Everything the script u
 
 ```powershell
 # In an elevated or normal Windows PowerShell 5.1 window
-.\LogCollector_GDPR_v4.15.0.ps1
+.\LogCollector_GDPR_v[version].ps1
 ```
 
 If script execution is blocked by policy, start it like this:
 
 ```powershell
-powershell.exe -ExecutionPolicy Bypass -File .\LogCollector_GDPR_v4.15.0.ps1
+powershell.exe -ExecutionPolicy Bypass -File .\LogCollector_GDPR_v[version].ps1
 ```
 
 > Tip: for testing without compiling, run the script in `powershell.exe` rather than in the PowerShell ISE. The ISE scales the window differently, so fonts can look smaller there than in the compiled EXE.
@@ -163,13 +165,13 @@ Examples:
 
 ```powershell
 # Last 24 hours, full collection, saved locally
-.\LogCollector_GDPR_v4.15.0.ps1 -TimeRange 24h -Target "C:\Logs"
+.\LogCollector_GDPR_v[version].ps1 -TimeRange 24h -Target "C:\Logs"
 
 # Last 7 days, small collection, with ticket prefix, saved to a share
-.\LogCollector_GDPR_v4.15.0.ps1 -TimeRange 7d -Scope small -Ticket T262234 -Target "\\Server\Share\Logs"
+.\LogCollector_GDPR_v[version].ps1 -TimeRange 7d -Scope small -Ticket T262234 -Target "\\Server\Share\Logs"
 
 # Everything that is available
-.\LogCollector_GDPR_v4.15.0.ps1 -TimeRange all -Target "C:\Logs"
+.\LogCollector_GDPR_v[version].ps1 -TimeRange all -Target "C:\Logs"
 ```
 
 > Do not end the target path with a backslash (`"C:\Logs\"`). When the script restarts itself with elevated rights, the trailing backslash escapes the closing quote and the parameters arrive garbled.
@@ -313,8 +315,8 @@ Use `.\Build-Exe.ps1 -WhatIf` to see which script and version would be used with
 If you prefer to call PS2EXE directly, these are the settings the build script uses:
 
 ```powershell
-Invoke-ps2exe -inputFile ".\LogCollector_GDPR_v4.15.0.ps1" -outputFile ".\LogCollector_GDPR_v4.15.0.exe" `
-    -iconFile ".\LogCollector.ico" -noConsole -requireAdmin -STA -version "4.15.0" `
+Invoke-ps2exe -inputFile ".\LogCollector_GDPR_v[version].ps1" -outputFile ".\LogCollector_GDPR_v[version].exe" `
+    -iconFile ".\LogCollector.ico" -noConsole -requireAdmin -STA -version "[version]" `
     -product "Log Collector" -title "Log Collector" `
     -description "Collects and pseudonymises Windows logs" -copyright "GPL-3.0"
 ```
