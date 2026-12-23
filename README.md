@@ -59,8 +59,6 @@ Troubleshooting a Windows PC usually starts with the same chore: gathering event
 
 The tool was built by a freelance IT administrator for day-to-day support work at small and mid-sized businesses.
 
-> **Note:** Since version 4.15.0 the user interface, output files and command-line parameters are in English. Version 4.14.1 and earlier used German names (see [Upgrading from 4.14](#upgrading-from-414)).
-
 ---
 
 ## Features
@@ -175,19 +173,6 @@ Examples:
 ```
 
 > Do not end the target path with a backslash (`"C:\Logs\"`). When the script restarts itself with elevated rights, the trailing backslash escapes the closing quote and the parameters arrive garbled.
-
-### Upgrading from 4.14
-
-Version 4.15.0 renamed the command-line parameters and some output files. The German names are no longer accepted, so scheduled tasks or scripts that call the tool need to be updated:
-
-| Up to 4.14.1 | From 4.15.0 |
-|---|---|
-| `-Zeitraum` (`gesamt`) | `-TimeRange` (`all`) |
-| `-Ziel` | `-Target` |
-| `-Umfang` (`gross` / `klein`) | `-Scope` (`full` / `small`) |
-| `Anwendung` / `Sicherheit` / `Installation` `.evtx` / `.csv` | `Application` / `Security` / `Setup` `.evtx` / `.csv` |
-| `…_Uebersetzungstabelle.md` | `…_TranslationTable.md` |
-| `PRODUKTID-001` | `PRODUCTID-001` |
 
 ---
 
