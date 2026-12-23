@@ -22,7 +22,7 @@
 | File | Description |
 |---|---|
 | [**LogCollector_GDPR_v[version].exe**](../../releases/latest) | Ready-to-run Windows application (compiled with PS2EXE). Recommended for most users. |
-| `LogCollector_GDPR_v[version].ps1` | PowerShell source script – identical functionality, readable and auditable. |
+| [LogCollector_GDPR_v[version].ps1](../../releases/latest) | PowerShell source script – identical functionality, readable and auditable (included in the release's source code ZIP). |
 
 The EXE is attached to every [release](../../releases) and is **not** stored in the repository itself. It is a compiled wrapper around the same script, so you can always check what it does by reading `LogCollector_GDPR_v[version].ps1`, or build it yourself (see [Building the EXE yourself](#building-the-exe-yourself)).
 
