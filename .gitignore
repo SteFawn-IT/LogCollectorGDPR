@@ -1,0 +1,8 @@
+# Build output (the EXE is published as a GitHub release asset)
+*.exe
+
+# Test data (collected logs contain plain-text data)
+*.zip
+
+# Release notes (pasted into the GitHub release, not part of the repository)
+Release-Notes_*.md
