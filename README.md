@@ -114,7 +114,7 @@ No additional modules or third-party tools are required. Everything the script u
 2. Run it and confirm the UAC prompt.
 3. Choose a time range, scope and target folder, then click **Start**.
 
-**Option B – run the script**
+**Option B – run the script (parameters possible)**
 
 ```powershell
 # In an elevated or normal Windows PowerShell 5.1 window
